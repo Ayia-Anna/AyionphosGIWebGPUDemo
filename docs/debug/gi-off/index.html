@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-	<base href="../">
+<base href="../">
 		<meta charset="utf-8">
 
 		<script>
@@ -131,10 +131,12 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":2530295,"index.shaders.pck":243865,"index.shaders_compact.pck":122586,"index.shaders_high.pck":206771,"index.wasm":11464470},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"gzipFiles":["index.pck","index.wasm"],"renderingDriver":"webgpu","shaderPack":"index.shaders.pck","shaderPackCompact":"index.shaders_compact.pck","shaderPackHigh":"index.shaders_high.pck","webgpuBindingProfile":"auto","webgpuFallbackPolicy":"allow_mobile"};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":2530295,"index.shaders.pck":243865,"index.shaders_compact.pck":122586,"index.shaders_high.pck":206771,"index.wasm":11467910},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"gzipFiles":["index.pck","index.wasm"],"renderingDriver":"webgpu","shaderPack":"index.shaders.pck","shaderPackCompact":"index.shaders_compact.pck","shaderPackHigh":"index.shaders_high.pck","webgpuBindingProfile":"auto","webgpuFallbackPolicy":"allow_mobile"};
 const GODOT_THREADS_ENABLED = false;
-if (new URLSearchParams(window.location.search).get("profile") === "1") GODOT_CONFIG.args.push("--gpu-profile");
-	const engine = new Engine(GODOT_CONFIG);
+const profileQuery = new URLSearchParams(window.location.search);
+if (profileQuery.get("profile") === "1") GODOT_CONFIG.args.push("--gpu-profile");
+if (profileQuery.get("stats") === "1") GODOT_CONFIG.args.push("--", "--ay-ray-stats");
+const engine = new Engine(GODOT_CONFIG);
 
 (function () {
 	const statusOverlay = document.getElementById('status');
